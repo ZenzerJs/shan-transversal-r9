@@ -1,5 +1,14 @@
 # History
 
+## December 23, 2026
+
+**Verification Update**
+
+*The symmetric transversal coefficient at uniformity nine* ([family 1](CONTENTS.md#family-1)). The release now includes the memory limits used for 17 modules in the [December 22 replay](#december-22-2026). All 17 compiled on the first attempt with those limits. Their output files and axiom logs matched the full independent replay byte for byte.
+
+- [Verification record and scope](audits/independent-review.md#release-recheck)
+- [Per-module results and hashes](audits/recheck.csv)
+
 ## December 22, 2026
 
 **New Results Added**

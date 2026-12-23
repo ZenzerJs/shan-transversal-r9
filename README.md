@@ -25,6 +25,8 @@ The [Lean sources](CONTENTS.md#lean-proof) contain the full argument, including 
 
 ## Verification and provenance
 
-Open Math Lab developed this proof with AI assistance. The [independent replay](audits/independent-review.md) verified the complete source closure with Lean 4.37.0. The theorem depends on `propext`, `Classical.choice` and `Quot.sound`. To repeat the build from source, follow the [replay instructions](LEAN_VERIFICATION.md).
+Open Math Lab developed this proof with AI assistance. The [full independent replay](audits/independent-review.md) compiled all 26,804 modules with Lean 4.37.0. The [theorem and axiom output](audits/theorem-output.txt) shows only `propext`, `Classical.choice` and `Quot.sound`.
+
+The release incorporates the memory limits needed by 17 modules. A [targeted recheck](audits/independent-review.md#release-recheck) rebuilt all 17 and reproduced the original compiled objects and logs byte for byte. The separate full build of the release checkout stopped after 3,741 modules. See the [replay instructions](LEAN_VERIFICATION.md) to run a complete build from source.
 
 The [literature notes](preprints/The-symmetric-transversal-coefficient-at-uniformity-nine-December-22-2026/README.md#related-work) distinguish the theorem from earlier results and a separate issue with a degree lemma. Formal verification establishes neither priority nor publication acceptance.

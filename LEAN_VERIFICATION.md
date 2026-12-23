@@ -1,5 +1,7 @@
 # Reproducing the rank-nine proof
 
+See the [verification record](audits/independent-review.md) for the completed independent replay and the [targeted release check](audits/independent-review.md#release-recheck) for the 17 corrected memory limits. The instructions below run the entire proof from source.
+
 The [target](lean/src/RankNineCoefficientFinal22.lean) is `ShanRankNineArithmetic.AcceptanceAudit.rank_nine_coefficient`. A complete replay builds 26,803 proof modules and [one literal type check](lean/src/IndependentRankNineLiteral22.lean) from source. The parallel driver then runs [a second check](verification/Check.lean) outside the graph.
 
 ## Environment
