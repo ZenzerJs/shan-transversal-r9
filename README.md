@@ -1,32 +1,52 @@
 # The symmetric transversal coefficient at uniformity nine
 
-[Proof overview (PDF)](preprints/The-symmetric-transversal-coefficient-at-uniformity-nine-December-22-2026/paper.pdf) · [Contents](CONTENTS.md) · [Lean verification](LEAN_VERIFICATION.md) · [History](history.md)
+**[Proof overview (PDF)](preprints/The-symmetric-transversal-coefficient-at-uniformity-nine-December-22-2026/paper.pdf)** · [Download v1.0.0](https://github.com/ZenzerJs/shan-transversal-r9/releases/tag/v1.0.0) · [Verify with Lean](LEAN_VERIFICATION.md)
 
-A transversal is a set of vertices that meets every edge. Write $\tau(H)$ for the smallest size of such a set. If every edge of a finite hypergraph $H$ contains nine vertices and every two distinct edges share exactly one vertex, then
+A *transversal* is a set of vertices that meets every edge. This proof settles the rank-nine case of [Shan’s Problem 8.3](https://arxiv.org/pdf/2612.20621v1#page=32).
+
+**Theorem.** Let $H$ be a finite hypergraph in which every edge contains nine vertices and every two distinct edges share exactly one vertex. Its minimum transversal size satisfies
 
 $$
-10\tau(H) \le |V(H)| + |E(H)|.
+\tau(H) \le \frac{|V(H)| + |E(H)|}{10}.
 $$
 
-The coefficient $1/10$ is sharp. A single edge on nine vertices has transversal number one, and the number of vertices plus the number of edges is ten.
+**The bound is sharp.** With nine vertices and just one edge, the smallest transversal has size one, exactly $(9+1)/10$.
 
-This is the rank-nine case of [Shan’s Problem 8.3](https://arxiv.org/pdf/2612.20621v1#page=32). The general question for higher uniformities is beyond the scope of this repository.
+## The idea of the proof
 
-## Reading the proof
+In the final case, a counterexample would have 63 vertices and 26 edges. It would need nine vertices to meet every edge. The proof finds four disjoint triples on fourteen labels and uses them to construct a transversal of size at most eight.
 
-The [four-page overview](preprints/The-symmetric-transversal-coefficient-at-uniformity-nine-December-22-2026/paper.pdf) explains why a hypothetical counterexample leads to a matching problem on fourteen labels. Four disjoint triples in that system would give a transversal of size eight in a hypergraph whose minimum is nine.
+[Follow the argument through the Lean sources →](CONTENTS.md#lean-proof)
 
-The [Lean sources](CONTENTS.md#lean-proof) contain the full argument, including the finite exclusions. The [final declaration](lean/src/RankNineCoefficientFinal22.lean) uses a named proposition. The [independent check](verification/Check.lean) gives its explicit type.
+## Verification
+
+The [independent replay](audits/independent-review.md) compiled **all 26,804 modules** with Lean 4.37.0. The theorem uses only Lean’s three standard axioms.
+
+<details>
+<summary>Lean statement and axiom report</summary>
+
+The only axioms reported were `propext`, `Classical.choice` and `Quot.sound`.
 
 ```lean
 ∀ (H : Hypergraph) (t : Nat),
   H.Valid → H.Tau t → 10 * t ≤ H.n + H.m
 ```
 
-## Verification and provenance
+[Final theorem](lean/src/RankNineCoefficientFinal22.lean) · [Explicit type check](verification/Check.lean) · [Lean output](audits/theorem-output.txt)
 
-Open Math Lab developed this proof with AI assistance. The [full independent replay](audits/independent-review.md) compiled all 26,804 modules with Lean 4.37.0. The [theorem and axiom output](audits/theorem-output.txt) shows only `propext`, `Classical.choice` and `Quot.sound`.
+</details>
 
-The release incorporates the memory limits needed by 17 modules. A [targeted recheck](audits/independent-review.md#release-recheck) rebuilt all 17 and reproduced the original compiled objects and logs byte for byte. The separate full build of the release checkout stopped after 3,741 modules. See the [replay instructions](LEAN_VERIFICATION.md) to run a complete build from source.
+<details>
+<summary>What was checked for v1.0.0?</summary>
 
-The [literature notes](preprints/The-symmetric-transversal-coefficient-at-uniformity-nine-December-22-2026/README.md#related-work) distinguish the theorem from earlier results and a separate issue with a degree lemma. Formal verification establishes neither priority nor publication acceptance.
+The release incorporates the memory limits needed by 17 modules. A [targeted recheck](audits/independent-review.md#release-recheck) rebuilt all 17 and reproduced the original compiled objects and logs byte for byte.
+
+A separate full build of the release checkout stopped intentionally after 3,741 modules. The complete verification above refers to the earlier independent replay of the same Lean sources.
+
+</details>
+
+---
+
+Open Math Lab developed this proof with AI assistance. Formal verification establishes neither priority nor publication acceptance.
+
+[Related work](preprints/The-symmetric-transversal-coefficient-at-uniformity-nine-December-22-2026/README.md#related-work) · [History](history.md)
