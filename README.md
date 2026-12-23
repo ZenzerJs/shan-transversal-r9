@@ -2,7 +2,7 @@
 
 **[Proof overview (PDF)](preprints/The-symmetric-transversal-coefficient-at-uniformity-nine-December-22-2026/paper.pdf)** · [Download v1.0.0](https://github.com/ZenzerJs/shan-transversal-r9/releases/tag/v1.0.0) · [Verify with Lean](LEAN_VERIFICATION.md)
 
-A *transversal* is a set of vertices that meets every edge. This proof settles the rank-nine case of [Shan’s Problem 8.3](https://arxiv.org/pdf/2612.20621v1#page=32).
+A *transversal* is a set of vertices that meets every edge. This proof settles the rank-nine case of [Shan’s Problem 8.3](https://arxiv.org/pdf/2612.20621v1#page=32). Earlier work on the same coefficient problem is listed under [Related work](preprints/The-symmetric-transversal-coefficient-at-uniformity-nine-December-22-2026/README.md#related-work).
 
 **Theorem.** Let $H$ be a finite hypergraph in which every edge contains nine vertices and every two distinct edges share exactly one vertex. Its minimum transversal size satisfies
 
@@ -14,13 +14,13 @@ $$
 
 ## The idea of the proof
 
-In the final case, a counterexample would have 63 vertices and 26 edges. It would need nine vertices to meet every edge. The proof finds four disjoint triples on fourteen labels and uses them to construct a transversal of size at most eight.
+In the last of the reduced cases, a counterexample would have 63 vertices and 26 edges, so every transversal would need at least nine vertices. Label the edges, so that each vertex becomes the set of edges containing it. The proof finds four disjoint triples among fourteen of these labels and uses them to construct a transversal of size at most eight.
 
 [Follow the argument through the Lean sources →](CONTENTS.md#lean-proof)
 
 ## Verification
 
-The [independent replay](audits/independent-review.md) compiled **all 26,804 modules** with Lean 4.37.0. The theorem uses only Lean’s three standard axioms.
+The [independent replay](audits/independent-review.md) compiled **all 26,804 modules** of the same Lean sources with Lean 4.37.0. The theorem uses only Lean’s three standard axioms.
 
 <details>
 <summary>Lean statement and axiom report</summary>
